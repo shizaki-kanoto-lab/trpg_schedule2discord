@@ -83,7 +83,7 @@
     }
     a { color: var(--primary); }
     code { font-size: .92em; padding: 1px 6px; border-radius: 6px; background: var(--tip-bg); }
-    .wrap { max-width: 880px; margin: 0 auto; padding: 0 16px; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 clamp(16px, 3vw, 24px); }
 
     header.hero { padding: 56px 0 36px; }
     .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
@@ -179,6 +179,44 @@
     .site-nav ul a:hover { color: var(--text); background: color-mix(in srgb, var(--text) 8%, transparent); }
     .site-nav .theme-toggle { margin-left: 4px; }
     @media (max-width: 480px) { .site-nav .logo .name { display: none; } }
+
+    /* 見出しの飾り（六角形のアイコン・番号・英語の小見出し）。スマホではアイコンの右に「03 できること」と英語を2段で置く。色は各ページの配色から取る */
+    main { counter-reset: sec; }
+    .sec-head { counter-increment: sec; display: grid; grid-template-columns: auto auto 1fr; column-gap: 8px; align-items: baseline; margin: 0 0 20px; }
+    .sec-head::before {
+      content: counter(sec, decimal-leading-zero); grid-area: 1 / 2; width: max-content;
+      font: 700 1.5rem/1 "Outfit", system-ui, sans-serif; letter-spacing: -.02em;
+      background: linear-gradient(135deg, var(--primary), color-mix(in srgb, var(--primary) 60%, var(--accent)));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .sec-head .mark {
+      grid-area: 1 / 1 / 3 / 2; align-self: center; display: grid; place-items: center; width: 42px; height: 48px; margin-right: 4px;
+      clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+      background: linear-gradient(135deg, color-mix(in srgb, var(--primary) 22%, var(--bg)), color-mix(in srgb, var(--accent) 34%, var(--bg)));
+      color: var(--primary);
+    }
+    .sec-head .mark svg { width: 20px; height: 20px; }
+    .sec-head h2 { grid-area: 1 / 3; margin: 0; line-height: 1.4; }
+    .sec-head .en { grid-area: 2 / 2 / 3 / 4; margin: 0; font: 700 .75rem/1.5 "Outfit", system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+    @media (max-width: 480px) { .sec-head h2 { font-size: 1.25rem; letter-spacing: 0; } }
+
+    /* 広い画面では見出しを左、本文を右に置く（本文の幅は約850px） */
+    @media (min-width: 1080px) {
+      header.hero { padding: 80px 0 64px; }
+      .hero-grid { gap: 64px; }
+      .hero h1 { font-size: 2.75rem; }
+      main section { padding: 48px 0; }
+      main section > .wrap { display: grid; grid-template-columns: 240px minmax(0, 1fr); column-gap: 64px; }
+      main section > .wrap > * { grid-column: 2; min-width: 0; }
+      main section > .wrap > .sec-head { grid-column: 1; position: sticky; top: 92px; align-self: start; margin: 0; }
+      .sec-body > .shot { margin-left: 0; }
+      .sec-head { grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; }
+      .sec-head::before { margin-bottom: 12px; font-size: 2.5rem; }
+      .sec-head .mark { grid-area: 1 / 1; width: 56px; height: 64px; margin: 0 0 12px; }
+      .sec-head .mark svg { width: 28px; height: 28px; }
+      .sec-head h2 { grid-area: 2 / 1 / 3 / 3; }
+      .sec-head .en { grid-area: 3 / 1 / 4 / 3; margin-top: 4px; }
+    }
   </style>
 </head>
 <body>
@@ -239,37 +277,49 @@
   <main>
     <section>
       <div class="wrap">
-        <h2>実際の投稿</h2>
-        <figure class="shot">
-          <img src="screen.png" alt="Discord に実際に投稿されたセッション予定。2026年11月・12月・2027年1月の見出しの下に、シナリオ名と GM / PL が並び、最後に空き日程の確認先とお知らせがある" width="594" height="817" loading="lazy">
-          <figcaption>作者のサーバーに毎月届いている投稿です。同じ月に何度も遊ぶシナリオも1件にまとまっています。空き日程のリンクはぼかしています。</figcaption>
-        </figure>
+        <div class="sec-head">
+          <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></svg></span>
+          <h2>実際の投稿</h2>
+          <p class="en" aria-hidden="true">Post</p>
+        </div>
+        <div class="sec-body">
+          <figure class="shot">
+            <img src="screen.png" alt="Discord に実際に投稿されたセッション予定。2026年11月・12月・2027年1月の見出しの下に、シナリオ名と GM / PL が並び、最後に空き日程の確認先とお知らせがある" width="594" height="817" loading="lazy">
+            <figcaption>作者のサーバーに毎月届いている投稿です。同じ月に何度も遊ぶシナリオも1件にまとまっています。空き日程のリンクはぼかしています。</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
     <section>
       <div class="wrap">
-        <h2>できること</h2>
-        <div class="grid">
-          <div class="card">
-            <h3>月ごとにまとめて投稿</h3>
-            <p>カレンダーの予定を月ごとに並べて、Discord に投稿します。</p>
-          </div>
-          <div class="card">
-            <h3>同じシナリオは1件に</h3>
-            <p>同じ月に同じシナリオが何回あっても、まとめて1件で表示します。</p>
-          </div>
-          <div class="card">
-            <h3>GM か PL かを表示</h3>
-            <p>予定の説明に決めた文字があれば「GM」、なければ「PL」と表示します（任意）。</p>
-          </div>
-          <div class="card">
-            <h3>リンクやお知らせを添える</h3>
-            <p>空き日程の表へのリンクなど、毎回載せたい案内を最後に付けられます（任意）。</p>
-          </div>
-          <div class="card">
-            <h3>毎月自動で投稿</h3>
-            <p>一度設定すれば、毎月決まった日時に自動で投稿します。</p>
+        <div class="sec-head">
+          <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16v4M17 18h4"/></svg></span>
+          <h2>できること</h2>
+          <p class="en" aria-hidden="true">Features</p>
+        </div>
+        <div class="sec-body">
+          <div class="grid">
+            <div class="card">
+              <h3>月ごとにまとめて投稿</h3>
+              <p>カレンダーの予定を月ごとに並べて、Discord に投稿します。</p>
+            </div>
+            <div class="card">
+              <h3>同じシナリオは1件に</h3>
+              <p>同じ月に同じシナリオが何回あっても、まとめて1件で表示します。</p>
+            </div>
+            <div class="card">
+              <h3>GM か PL かを表示</h3>
+              <p>予定の説明に決めた文字があれば「GM」、なければ「PL」と表示します（任意）。</p>
+            </div>
+            <div class="card">
+              <h3>リンクやお知らせを添える</h3>
+              <p>空き日程の表へのリンクなど、毎回載せたい案内を最後に付けられます（任意）。</p>
+            </div>
+            <div class="card">
+              <h3>毎月自動で投稿</h3>
+              <p>一度設定すれば、毎月決まった日時に自動で投稿します。</p>
+            </div>
           </div>
         </div>
       </div>
@@ -277,48 +327,72 @@
 
     <section>
       <div class="wrap">
-        <h2>必要なもの</h2>
-        <ul class="check">
-          <li>Google アカウント（セッション予定を入れているカレンダー）</li>
-          <li>投稿先の Discord サーバー（Webhook を作れる権限が必要です）</li>
-        </ul>
-        <p>どちらも無料で使えます。コードを書く必要はなく、ファイルの中身を Google Apps Script に貼り付けて設定するだけです。</p>
-        <div class="tip">セッション予定だけを入れたカレンダーを1つ作っておくのがおすすめです。仕事や私用の予定と同じカレンダーを指定すると、それらも投稿されてしまいます。</div>
-      </div>
-    </section>
-
-    <section>
-      <div class="wrap">
-        <h2>安全性について</h2>
-        <ul class="check">
-          <li>Discord の Webhook URL やカレンダー ID は、自分の Apps Script の中にだけ保存します。作者を含め、ほかの人には送られません。</li>
-          <li>通信先は、自分で設定した Discord の Webhook だけです。</li>
-          <li>投稿されるのは、予定のタイトルと月だけです。日付・時刻・説明・参加者は投稿しません。</li>
-        </ul>
-      </div>
-    </section>
-
-    <section>
-      <div class="wrap">
-        <h2>はじめかた</h2>
-        <ol class="setup">
-          <li>Google Apps Script で新しいプロジェクトを作り、コードを貼り付ける</li>
-          <li>Discord で投稿先チャンネルの Webhook を作る</li>
-          <li>Google カレンダーの「カレンダー ID」をコピーする</li>
-          <li>スクリプト プロパティに、カレンダー ID と Webhook URL を登録する</li>
-          <li>試しに投稿して、届くことを確かめる</li>
-          <li><code>setupMonthlyTrigger</code> を一度実行して、毎月の自動投稿を登録する</li>
-        </ol>
-        <div class="tip">
-          作った経緯と使い方は <a href="https://note.com/shizaki_kanoto/n/n4dfad1d104dd">note 記事</a> に、詳しい手順と設定項目の一覧は <a href="https://github.com/shizaki-kanoto-lab/trpg_schedule2discord#セットアップ">GitHub の README</a> にまとめています。
+        <div class="sec-head">
+          <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9z"/><path d="M4 7.500l8 4.5 8-4.500M12 12v9"/></svg></span>
+          <h2>必要なもの</h2>
+          <p class="en" aria-hidden="true">Requirements</p>
+        </div>
+        <div class="sec-body">
+          <ul class="check">
+            <li>Google アカウント（セッション予定を入れているカレンダー）</li>
+            <li>投稿先の Discord サーバー（Webhook を作れる権限が必要です）</li>
+          </ul>
+          <p>どちらも無料で使えます。コードを書く必要はなく、ファイルの中身を Google Apps Script に貼り付けて設定するだけです。</p>
+          <div class="tip">セッション予定だけを入れたカレンダーを1つ作っておくのがおすすめです。仕事や私用の予定と同じカレンダーを指定すると、それらも投稿されてしまいます。</div>
         </div>
       </div>
     </section>
 
     <section>
       <div class="wrap">
-        <h2>質問・不具合の報告</h2>
-        <p>分かりにくいところや動かないところがあれば、<a href="https://github.com/shizaki-kanoto-lab/trpg_schedule2discord/issues">GitHub の Issue</a> で気軽に教えてください。</p>
+        <div class="sec-head">
+          <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <h2>安全性について</h2>
+          <p class="en" aria-hidden="true">Safety</p>
+        </div>
+        <div class="sec-body">
+          <ul class="check">
+            <li>Discord の Webhook URL やカレンダー ID は、自分の Apps Script の中にだけ保存します。作者を含め、ほかの人には送られません。</li>
+            <li>通信先は、自分で設定した Discord の Webhook だけです。</li>
+            <li>投稿されるのは、予定のタイトルと月だけです。日付・時刻・説明・参加者は投稿しません。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h13l-3 4 3 4H5"/></svg></span>
+          <h2>はじめかた</h2>
+          <p class="en" aria-hidden="true">Get started</p>
+        </div>
+        <div class="sec-body">
+          <ol class="setup">
+            <li>Google Apps Script で新しいプロジェクトを作り、コードを貼り付ける</li>
+            <li>Discord で投稿先チャンネルの Webhook を作る</li>
+            <li>Google カレンダーの「カレンダー ID」をコピーする</li>
+            <li>スクリプト プロパティに、カレンダー ID と Webhook URL を登録する</li>
+            <li>試しに投稿して、届くことを確かめる</li>
+            <li><code>setupMonthlyTrigger</code> を一度実行して、毎月の自動投稿を登録する</li>
+          </ol>
+          <div class="tip">
+            作った経緯と使い方は <a href="https://note.com/shizaki_kanoto/n/n4dfad1d104dd">note 記事</a> に、詳しい手順と設定項目の一覧は <a href="https://github.com/shizaki-kanoto-lab/trpg_schedule2discord#セットアップ">GitHub の README</a> にまとめています。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="sec-head">
+          <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M8 10.500h8"/></svg></span>
+          <h2>質問・不具合の報告</h2>
+          <p class="en" aria-hidden="true">Contact</p>
+        </div>
+        <div class="sec-body">
+          <p>分かりにくいところや動かないところがあれば、<a href="https://github.com/shizaki-kanoto-lab/trpg_schedule2discord/issues">GitHub の Issue</a> で気軽に教えてください。</p>
+        </div>
       </div>
     </section>
   </main>
